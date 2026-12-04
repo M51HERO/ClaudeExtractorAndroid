@@ -12,6 +12,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ClaudeExtractorAndroid
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,6 +49,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
+          working-directory: ClaudeExtractorAndroid
           script: gradle --no-daemon :app:connectedDebugAndroidTest
       - name: Build release APK (unsigned unless signing secrets are configured)
         env:
@@ -64,6 +68,6 @@ jobs:
         with:
           name: claude-extractor-android-apks
           path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/release/*.apk
+            ClaudeExtractorAndroid/app/build/outputs/apk/debug/*.apk
+            ClaudeExtractorAndroid/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
